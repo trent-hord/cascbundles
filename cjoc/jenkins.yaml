@@ -1,0 +1,39 @@
+jenkins:
+  authorizationStrategy:
+    roleBased:
+      roles:
+        global:
+        - entries:
+          - user: "cbadmin"
+          name: "admin"
+          pattern: ".*"
+          permissions:
+          - "Overall/Administer"
+        - entries:
+          - user: "user2"
+          name: "read"
+          pattern: ".*"
+          permissions:
+          - "Overall/Read"
+        items:
+        - entries:
+          - user: "user2"
+          name: "tfFolder"
+          pattern: "^\\/*myfolder2"
+          permissions:
+          - "Job/Read"
+          - "View/Read"
+        - entries:
+          - user: "user2"
+          name: "tffolder2"
+          pattern: "^\\/*myfolder"
+          permissions:
+          - "Job/Read"
+          - "View/Read"
+        - entries:
+          - user: "user2"
+          name: "tffolder3"
+          pattern: "^\\/*test"
+          permissions:
+          - "Job/Read"
+          - "View/Read"
